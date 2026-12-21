@@ -64,11 +64,6 @@ Host cclub
 Host whelk oyster clam
     Hostname %h.club.cc.cmu.edu
 Match final host *.club.cc.cmu.edu
-    {{- if (ne .chezmoi.os "openbsd") }}
-    GSSAPIAuthentication yes
-    GSSAPIDelegateCredentials yes
-    GSSAPITrustDNS yes
-    {{- end }}
     UserKnownHostsFile ~/.ssh/known_hosts.d/club.cc.cmu.edu
 
 ## UQAM hosts
