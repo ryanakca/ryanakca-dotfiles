@@ -104,6 +104,8 @@ Host github.com *.github.com
 ## Global defaults
 Host *
     ForwardX11 no
-    # CertificateFile: /etc/ssh/ssh_config.d/rak.ac.conf, from the servers' Ansible project
+    # Installed by the servers' Ansible project (laptops.yml). Not set in
+    # /etc/ssh/ssh_config.d: ssh refuses root's files there in sandboxed user units
+    CertificateFile /etc/ssh/user_cert.pub
 
 # vim: set ft=sshconfig:
