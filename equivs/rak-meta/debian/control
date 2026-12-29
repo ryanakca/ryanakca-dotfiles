@@ -163,6 +163,15 @@ Recommends:
 Description: rak - email
 Architecture: all
 
+Package: rak-mpd
+Depends:
+ mpc,
+ mpd,
+ ${misc:Depends},
+Description: rak - music server
+ Only for asteria: the other laptop connects to it through WireGuard.
+Architecture: all
+
 Package: rak-multimedia
 Depends:
  alsa-utils,

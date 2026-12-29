@@ -8,6 +8,7 @@ rak-meta (0.26) UNRELEASED; urgency=medium
   * rak-sysadmin: what the Ansible project needs: ansible, ansible-mitogen,
     rsync, wireguard-tools, and systemd-resolved without the alternative
   * rak-sysadmin: drop openiked
+  * rak-mpd: new, for asteria only
 
  -- Ryan Kavanagh <rak@debian.org>  Fri, 07 Aug 2026 13:19:10 -0400
 
