@@ -1,3 +1,4 @@
+.cwmrc
 .dzen
 .gnupg/dirmngr.conf
 .lbdbrc
@@ -5,9 +6,7 @@
 .mutt*
 .pulse
 .sbuildrc
-.screenlayout/zeta-home.sh
-.screenlayout/zeta-solo.sh
-.screenlayout/zeta-work.sh
+.screenlayout
 bin/mutt
 .config/systemd/user/borgmatic@tosh.service.wants/backup-email@mail.cs.mcgill.ca.service
 .config/systemd/user/borgmatic@tosh.service.wants/backup-email@rak.ac.service
@@ -28,11 +27,13 @@ bin/mutt
 .local/bin/do_dac.sh
 .local/bin/do_speakers.sh
 .local/bin/icd
+.local/bin/mice.sh
 .local/bin/mpd_only.sh
 .local/bin/mpd_others.sh
 .local/bin/startaudio
 .mbsyncrc
 .ssh/keys/*/certs
+.urxvt
 .xinitrc
 .xkb
 .xmonad
