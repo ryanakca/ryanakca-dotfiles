@@ -290,6 +290,7 @@ Depends:
  python3-i3ipc,
  python3-psutil,
  python3-tenacity,
+ rxvt-unicode,
  seatd,
  slurp,
  sway,
