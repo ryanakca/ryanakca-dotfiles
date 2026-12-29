@@ -10,7 +10,7 @@ user             kavanagh.ryan@uqam.ca
 from             kavanagh.ryan@uqam.ca
 tls_certcheck    on
 auth             xoauth2
-passwordeval     mutt_oauth2.py --encryption-pipe='cat' --decryption-pipe='cat' $XDG_STATE_HOME/xoauth2-tokens/kavanagh.ryan.uqam.ca
+passwordeval     mail-token $XDG_STATE_HOME/xoauth2-tokens/kavanagh.ryan.uqam.ca
 port             587
 tls_trust_file   /etc/ssl/certs/ca-certificates.crt
 
@@ -20,7 +20,7 @@ user             9rak@queensu.ca
 from             *@queensu.ca
 tls_certcheck    on
 auth             xoauth2
-passwordeval     mutt_oauth2.py --encryption-pipe='cat' --decryption-pipe='cat' $XDG_STATE_HOME/xoauth2-tokens/9rak.queensu.ca
+passwordeval     mail-token $XDG_STATE_HOME/xoauth2-tokens/9rak.queensu.ca
 port             587
 tls_trust_file   /etc/ssl/certs/ca-certificates.crt
 
@@ -30,7 +30,7 @@ user             rkavanag@alumni.cmu.edu
 from             *@alumni.cmu.edu
 tls_certcheck    on
 auth             xoauth2
-passwordeval     mutt_oauth2.py --encryption-pipe='cat' --decryption-pipe='cat' $XDG_STATE_HOME/xoauth2-tokens/rkavanag.alumni.cmu.edu
+passwordeval     mail-token $XDG_STATE_HOME/xoauth2-tokens/rkavanag.alumni.cmu.edu
 port             587
 tls_trust_file   /etc/ssl/certs/ca-certificates.crt
 
@@ -43,7 +43,7 @@ user             ryanakca@gmail.com
 from             *@gmail.com
 tls_certcheck    on
 auth             xoauth2
-passwordeval     mutt_oauth2.py --encryption-pipe='cat' --decryption-pipe='cat' $XDG_STATE_HOME/xoauth2-tokens/ryanakca.gmail.com
+passwordeval     mail-token $XDG_STATE_HOME/xoauth2-tokens/ryanakca.gmail.com
 port             587
 tls_trust_file   /etc/ssl/certs/ca-certificates.crt
 

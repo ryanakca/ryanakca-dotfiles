@@ -2,9 +2,9 @@
 #
 # OAuth2 tokens for mbsync, msmtp and neomutt.
 #
-#   mutt_oauth2.py --login               check every account; log in where needed
-#   mutt_oauth2.py --login ADDRESS...    log in to these accounts again
-#   mutt_oauth2.py TOKENFILE             print an access token
+#   mail-token --login               check every account; log in where needed
+#   mail-token --login ADDRESS...    log in to these accounts again
+#   mail-token TOKENFILE             print an access token
 #
 # Each account has a file in ~/.local/state/xoauth2-tokens, named after its address with
 # a "." for the "@". It isn't encrypted, and whoever has it can read the mail. It also
@@ -55,6 +55,12 @@ ACCOUNTS = {
     'rkavanag@alumni.cmu.edu': 'google',
     'ryanakca@gmail.com': 'google',
     'ryan.a.kavanagh@gmail.com': 'google',
+}
+
+# Client IDs that aren't private, with their secrets
+CLIENTS = {
+    '9rak@queensu.ca': ('08162f7c-0fd2-4200-a84a-f25a4db0b584',
+                        'TxRBilcHdC6WGBee]fs?QR:SJ8nI[g82'),
 }
 
 PROVIDERS = {
@@ -303,9 +309,12 @@ def new_token(address, provider):
                                     'client_id': known['client_id'],
                                     'client_secret': known.get('client_secret', '')}
         token['authflow'] = 'localhostauthcode'
-    print(f'  No client ID for {address} on this machine yet.')
-    token['client_id'] = input('  Client ID: ').strip()
-    token['client_secret'] = input('  Client secret (may be empty): ').strip()
+    if address in CLIENTS:
+        token['client_id'], token['client_secret'] = CLIENTS[address]
+    else:
+        print(f'  No client ID for {address} on this machine yet.')
+        token['client_id'] = input('  Client ID: ').strip()
+        token['client_secret'] = input('  Client secret (may be empty): ').strip()
     while token.get('authflow') not in ('authcode', 'localhostauthcode', 'devicecode'):
         token['authflow'] = input('  Login (authcode, localhostauthcode or devicecode): ').strip()
     return token
@@ -363,11 +372,6 @@ def main():
     parser.add_argument('--login', action='store_true',
                         help='log in to these accounts, or to all that need it')
     parser.add_argument('names', nargs='*', metavar='TOKENFILE | ADDRESS')
-    # From the old script, still in the configuration of mbsync, msmtp and neomutt
-    for option in '--encryption-pipe', '--decryption-pipe':
-        parser.add_argument(option, choices=['cat'], help=argparse.SUPPRESS)
-    for option in '--client-id', '--client-secret':
-        parser.add_argument(option, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args.login:
         sys.exit(login_all(args.names))
@@ -377,7 +381,7 @@ def main():
     try:
         print(access_token(Path(args.names[0])))
     except LoginNeeded as err:
-        sys.exit(f'{args.names[0]}: {err}. Run: mutt_oauth2.py --login')
+        sys.exit(f'{args.names[0]}: {err}. Run: mail-token --login')
     except Failed as err:
         sys.exit(f'{args.names[0]}: {err}')
 
