@@ -37,8 +37,6 @@ For a new OpenBSD host:
     pkg_add chezmoi git
     pkg_add -l packages-openbsd
     mkdir -p ~/.cabal/bin
-    cabal update # for xmonad
-    xmonad --recompile
 
 For a generic new host HOST:
 
