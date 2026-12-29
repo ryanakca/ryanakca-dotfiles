@@ -35,4 +35,4 @@ LogRateLimitIntervalSec=0
 # Delay start to prevent backups running during boot. Note that systemd-inhibit requires dbus and
 # dbus-user-session to be installed.
 #ExecStartPre=sleep 1m
-ExecStart=/usr/sbin/tmpreaper --test --mtime-dir 60d %I
+ExecStart=/usr/sbin/tmpreaper --mtime-dir 60d %I
