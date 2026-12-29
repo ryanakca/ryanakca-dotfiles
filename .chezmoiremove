@@ -23,6 +23,9 @@ bin/mutt
 .config/neomutt/accounts/ryan.kavanagh.mail.mcgill.ca
 .config/neomutt/accounts/ryank.mail.cs.mcgill.ca/*
 .config/neomutt/accounts/ryank.mail.cs.mcgill.ca
+.local/bin/mpd_only.sh
+.local/bin/mpd_others.sh
+.local/bin/startaudio
 .mbsyncrc
 .ssh/keys/*/certs
 .xkb
