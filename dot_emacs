@@ -253,6 +253,42 @@ Extended Format date in the date field and return it as a string obeing
   :custom
   (c-default-style "bsd"))
 
+(use-package clatter
+  :straight t
+  :bind (:map clatter-mode-map
+	      ("C-c ."   . clatter-track-switch)
+	      ("C-c :"   . clatter-track-list)
+	      ("C-c n"   . clatter-nicklist-toggle))
+  :custom
+  (clatter-message-order 'oldest-first)
+  (clatter-networks
+   '(("libera"
+      :server "libera.pounce.rak.ac"
+      :port 40404
+      :tls t
+      :nick "rak"
+      :username "koios-clatter"
+      :sasl external
+      :client-cert "/home/rak/.config/catgirl/weechat.pem")
+     ("tilde"
+      :server "tilde.pounce.rak.ac"
+      :port 40404
+      :tls t
+      :nick "rak"
+      :username "koios-clatter"
+      :sasl external
+      :client-cert "/home/rak/.config/catgirl/weechat.pem")
+     ("sdf"
+      :server "sdf.pounce.rak.ac"
+      :port 40404
+      :tls t
+      :nick "rak"
+      :username "koios-clatter"
+      :sasl external
+      :client-cert "/home/rak/.config/catgirl/weechat.pem")))
+  :config
+  (clatter-setup))
+
 (use-package company-bibtex
   :straight t
   :hook
