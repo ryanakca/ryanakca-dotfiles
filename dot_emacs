@@ -428,30 +428,32 @@ Extended Format date in the date field and return it as a string obeing
   :config
   (defun my/connect-irc ()
     (interactive)
-    (erc-tls :server "libera.pounce.rak.ac"
-	     :port 40404
-	     :nick "rak"
-	     :client-certificate '("/home/rak/.config/catgirl/weechat.pem"
-				   "/home/rak/.config/catgirl/weechat.pem")
-	     :user "koios-erc")
-    (erc-tls :server "oftc.pounce.rak.ac"
-	     :port 40404
-	     :nick "rak"
-	     :client-certificate '("/home/rak/.config/catgirl/weechat.pem"
-				   "/home/rak/.config/catgirl/weechat.pem")
-	     :user "koios-erc")
-    (erc-tls :server "tilde.pounce.rak.ac"
-	     :port 40404
-	     :nick "rak"
-	     :client-certificate '("/home/rak/.config/catgirl/weechat-sdf.pem"
-				   "/home/rak/.config/catgirl/weechat-sdf.pem")
-	     :user "koios-erc")
-    (erc-tls :server "sdf.pounce.rak.ac"
-	     :port 40404
-	     :nick "rak"
-	     :client-certificate '("/home/rak/.config/catgirl/weechat-sdf.pem"
-				   "/home/rak/.config/catgirl/weechat-sdf.pem")
-	     :user "koios-erc"))
+    ;; pounce tells its clients apart by user name
+    (let ((erc-user (concat (car (split-string (system-name) "\\.")) "-erc")))
+      (erc-tls :server "libera.pounce.rak.ac"
+	       :port 40404
+	       :nick "rak"
+	       :client-certificate '("/home/rak/.config/catgirl/weechat.pem"
+				     "/home/rak/.config/catgirl/weechat.pem")
+	       :user erc-user)
+      (erc-tls :server "oftc.pounce.rak.ac"
+	       :port 40404
+	       :nick "rak"
+	       :client-certificate '("/home/rak/.config/catgirl/weechat.pem"
+				     "/home/rak/.config/catgirl/weechat.pem")
+	       :user erc-user)
+      (erc-tls :server "tilde.pounce.rak.ac"
+	       :port 40404
+	       :nick "rak"
+	       :client-certificate '("/home/rak/.config/catgirl/weechat-sdf.pem"
+				     "/home/rak/.config/catgirl/weechat-sdf.pem")
+	       :user erc-user)
+      (erc-tls :server "sdf.pounce.rak.ac"
+	       :port 40404
+	       :nick "rak"
+	       :client-certificate '("/home/rak/.config/catgirl/weechat-sdf.pem"
+				     "/home/rak/.config/catgirl/weechat-sdf.pem")
+	       :user erc-user)))
   (add-to-list 'erc-modules 'nickbar)
   (add-to-list 'erc-modules 'nicks)
   (add-to-list 'erc-modules 'notifications)
