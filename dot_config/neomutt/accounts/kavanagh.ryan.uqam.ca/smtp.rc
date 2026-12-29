@@ -1,0 +1,8 @@
+# vim: syntax=muttrc
+# Also used by the send2-hooks in accounts.rc
+
+set smtp_authenticators = 'xoauth2'
+set smtp_oauth_refresh_command = "mutt_oauth2.py --encryption-pipe='cat' --decryption-pipe='cat' \"$XDG_STATE_HOME/xoauth2-tokens/kavanagh.ryan.uqam.ca\""
+set smtp_url = 'smtp://kavanagh.ryan@uqam.ca@smtp.office365.com:587/'
+unset sendmail
+unset smtp_pass
