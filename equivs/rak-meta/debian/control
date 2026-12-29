@@ -163,6 +163,15 @@ Recommends:
 Description: rak - email
 Architecture: all
 
+Package: rak-mpd
+Depends:
+ mpc,
+ mpd,
+ ${misc:Depends},
+Description: rak - music server
+ Only for asteria: the other laptop connects to it through WireGuard.
+Architecture: all
+
 Package: rak-multimedia
 Depends:
  alsa-utils,
@@ -279,7 +288,7 @@ Depends:
  light,
  python3-dbus-next,
  python3-i3ipc,
- python3-psutils,
+ python3-psutil,
  python3-tenacity,
  seatd,
  slurp,
@@ -303,6 +312,9 @@ Architecture: all
 
 Package: rak-sysadmin
 Depends:
+ android-file-transfer,
+ ansible,
+ ansible-mitogen,
  apt-file,
  apt-listchanges,
  at,
@@ -315,25 +327,26 @@ Depends:
  eject,
  htop,
  iputils-ping,
- jmtpfs,
+ libmtp-runtime,
  lsof,
  mtr,
  netcat-traditional,
  nmap,
- openiked,
  plocate,
  pmount,
  rfkill,
+ rsync,
  sanoid,
  smartmontools,
  sshfs,
  sudo,
- systemd-resolved | resolvconf,
+ systemd-resolved,
  systemd-timesyncd,
  task-ssh-server,
  tlp,
  tmpreaper,
  traceroute,
+ wireguard-tools,
  wpasupplicant,
  zfs-dkms,
  zfs-initramfs,
@@ -343,6 +356,9 @@ Conflicts:
  network-manager,
  ppp,
 Description: rak - system administration packages
+ android-file-transfer: aft-mtp-mount, for Android devices
+ ansible, ansible-mitogen, rsync, systemd-resolved, wireguard-tools: for the
+ laptops.yml of the Ansible project
 Architecture: all
 
 Package: rak-system

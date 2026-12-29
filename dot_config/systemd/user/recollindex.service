@@ -1,0 +1,10 @@
+[Unit]
+Description=Update the recoll index
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/recollindex
+StandardOutput=null
+StandardError=null
+Nice=19
+IOSchedulingClass=idle

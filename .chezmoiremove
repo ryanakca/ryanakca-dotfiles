@@ -8,6 +8,9 @@
 .screenlayout/zeta-work.sh
 bin/mutt
 .config/systemd/user/borgmatic@tosh.service.wants/backup-email@mail.cs.mcgill.ca.service
+.config/systemd/user/borgmatic@tosh.service.wants/backup-email@rak.ac.service
+.config/systemd/user/borgmatic@tosh.service.wants/backup-irclogs.service
+.config/systemd/user/backup-irclogs.service
 .config/systemd/user/default.target.wants/swaybg-random.service
 .config/systemd/user/ssh-agent.service.d/*
 .config/systemd/user/ssh-agent.service.d
@@ -26,6 +29,8 @@ bin
 
 
 {{- if eq .chezmoi.os "linux" }}
+# the laptops' smtpd.conf, from Ansible, sends all local mail to rak@rak.ac
+.forward
 # don't install the following on linux
 .xmonad
 .xinitrc

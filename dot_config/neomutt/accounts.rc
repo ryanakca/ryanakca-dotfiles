@@ -66,3 +66,9 @@ macro compose <F6> '<enter-command>set folder="imaps://kavanagh.ryan@uqam.ca@out
 <edit-fcc><kill-line><enter>\
 <edit-from><kill-line>Ryan Kavanagh <kavanagh.ryan@uqam.ca><enter>' \
 "Send mail from UQAM account"
+
+# How to send depends on the sender, also when a macro above changed it: Office
+# 365 for its own addresses, and the local sendmail for all others.
+send2-hook . 'set sendmail="sendmail -oem -oi"; unset smtp_url'
+send2-hook '~f @uqam\\.ca' 'source $XDG_CONFIG_HOME/neomutt/accounts/kavanagh.ryan.uqam.ca/smtp.rc'
+send2-hook '~f @queensu\\.ca' 'source $XDG_CONFIG_HOME/neomutt/accounts/9rak.queensu.ca/smtp.rc'

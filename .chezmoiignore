@@ -10,7 +10,6 @@ packages-debian
 packages-openbsd
 .gitmodules
 chezmoi.toml.censored
-crontab
 
 {{- if eq .chezmoi.os "linux" }}
 # don't install the following on linux
@@ -24,9 +23,14 @@ afs
 .config/borgmatic/music.yaml
 .config/borgmatic/pictures.yaml
 .config/borgmatic/tosh.yaml
+.config/mpd
+.config/systemd/user/default.target.wants/mpd.service
+.config/systemd/user/mpd.socket.d
+.config/systemd/user/sockets.target.wants/mpd.socket
 .config/systemd/user/timers.target.wants/borgmatic@music.timer
 .config/systemd/user/timers.target.wants/borgmatic@pictures.timer
 .config/systemd/user/timers.target.wants/borgmatic@tosh.timer
+.local/state/mpd
 {{- end }}
 
 # files in home
