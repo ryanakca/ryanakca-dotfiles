@@ -17,12 +17,14 @@ bin/mutt
 .config/systemd/user/mbsync.service
 .config/systemd/user/mbsync.timer
 .config/systemd/user/timers.target.wants/mbsync.timer
+.config/catgirl/bitlbee
 .config/neomutt/news.rc
 .config/neomutt/accounts/ryan.kavanagh.mail.mcgill.ca/*
 .config/neomutt/accounts/ryan.kavanagh.mail.mcgill.ca
 .config/neomutt/accounts/ryank.mail.cs.mcgill.ca/*
 .config/neomutt/accounts/ryank.mail.cs.mcgill.ca
 .mbsyncrc
+.ssh/keys/*/certs
 .xkb
 afs
 bin

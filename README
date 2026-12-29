@@ -44,7 +44,7 @@ For a generic new host HOST:
 
     mkdir -p ~/.ssh/keys/${HOST}
     ssh-keygen -t ed25519 -f ~/.ssh/keys/${HOST}/id_ed25519
-    # sign ~/.ssh/keys/${HOST}/id_ed25519.pub
+    # sign it with ssh-ca.py, in the servers' Ansible project
 
 
 
@@ -53,7 +53,5 @@ For a generic new host HOST:
 On Debian:
 
 sudo useradd _greetd video
-
-sudo ./etc/resolv.conf
 
 edit etc/network-setup.sh and run it
