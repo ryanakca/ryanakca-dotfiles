@@ -14,7 +14,6 @@ compton--
 curl--
 dictd-client--
 dictd-server--
-dzen2--xft
 emacs--gtk3%emacs
 firefox--
 git--

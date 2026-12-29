@@ -1,3 +1,4 @@
+.dzen
 .gnupg/dirmngr.conf
 .lbdbrc
 .local/bin/mutt_oauth2.py
@@ -26,6 +27,7 @@ bin/mutt
 .config/neomutt/accounts/ryank.mail.cs.mcgill.ca
 .local/bin/do_dac.sh
 .local/bin/do_speakers.sh
+.local/bin/icd
 .local/bin/mpd_only.sh
 .local/bin/mpd_others.sh
 .local/bin/startaudio
