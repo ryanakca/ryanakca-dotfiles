@@ -13,7 +13,7 @@ case `uname` in
             if mount -l | grep -E '^systemd.* on /var/lib/mpd/playlists ' > /dev/null 2>&1; then
                 sudo umount --lazy -f /var/lib/mpd/playlists
             fi
-            mount -l -t zfs | IFS=' on ' awk '{ print $1 }' | sudo xargs -I '{}' zfs umount -u '{}'
+            mount -l -t zfs | grep wd-pass | IFS=' on ' awk '{ print $1 }' | sudo xargs -I '{}' zfs umount -u '{}'
             sudo zpool export wd-pass
         fi
         ;;
