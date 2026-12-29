@@ -830,6 +830,8 @@ Otherwise split the current paragraph into one sentence per line."
   :bind (:map org-mode-map
 	      ("<tab>" . org-cycle))
   :hook
+  (org-mode . turn-off-auto-fill)
+  (org-mode . visual-fill-column-mode)
   (org-mode . visual-line-mode)
   :custom
   (org-link-file-path-type 'relative))
