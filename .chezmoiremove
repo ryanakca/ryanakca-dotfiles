@@ -26,6 +26,8 @@ bin
 
 
 {{- if eq .chezmoi.os "linux" }}
+# the laptops' smtpd.conf, from Ansible, sends all local mail to rak@rak.ac
+.forward
 # don't install the following on linux
 .xmonad
 .xinitrc
