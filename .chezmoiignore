@@ -12,10 +12,7 @@ packages-openbsd
 chezmoi.toml.censored
 
 {{- if eq .chezmoi.os "linux" }}
-# don't install the following on linux
-.xmonad
-.xinitrc
-.xsession
+# in .chezmoiremove, but keep it on linux
 afs
 {{- end }}
 
@@ -94,12 +91,6 @@ afs
 .viminfo
 .w3m
 .xkb/keymap
-.xmonad/layout
-.xmonad/prompt-history
-.xmonad/xmonad-x86_64-linux
-.xmonad/xmonad.errors
-.xmonad/xmonad.hi
-.xmonad/xmonad.o
 .xsession-errors
 .zcompdump
 .zsh/**/*.zwc

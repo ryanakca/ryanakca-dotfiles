@@ -23,12 +23,17 @@ bin/mutt
 .config/neomutt/accounts/ryan.kavanagh.mail.mcgill.ca
 .config/neomutt/accounts/ryank.mail.cs.mcgill.ca/*
 .config/neomutt/accounts/ryank.mail.cs.mcgill.ca
+.local/bin/do_dac.sh
+.local/bin/do_speakers.sh
 .local/bin/mpd_only.sh
 .local/bin/mpd_others.sh
 .local/bin/startaudio
 .mbsyncrc
 .ssh/keys/*/certs
+.xinitrc
 .xkb
+.xmonad
+.xsession
 afs
 bin
 
@@ -36,9 +41,4 @@ bin
 {{- if eq .chezmoi.os "linux" }}
 # the laptops' smtpd.conf, from Ansible, sends all local mail to rak@rak.ac
 .forward
-# don't install the following on linux
-.xmonad
-.xinitrc
-.xsession
-afs
 {{- end }}
