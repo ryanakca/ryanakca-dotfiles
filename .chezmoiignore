@@ -10,7 +10,6 @@ packages-debian
 packages-openbsd
 .gitmodules
 chezmoi.toml.censored
-crontab
 
 {{- if eq .chezmoi.os "linux" }}
 # don't install the following on linux

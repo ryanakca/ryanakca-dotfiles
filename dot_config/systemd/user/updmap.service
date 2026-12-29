@@ -1,0 +1,11 @@
+[Unit]
+Description=Update the TeX font maps
+OnFailure=notify-unit-failure@%n.service
+
+[Service]
+Type=oneshot
+# TEXMFHOME is set in ~/.config/environment.d
+ExecStart=/usr/bin/updmap -user
+StandardOutput=null
+Nice=19
+IOSchedulingClass=idle
