@@ -1,3 +1,9 @@
+rak-meta (0.29) UNRELEASED; urgency=medium
+
+  * rak-radio: allow wsjtx-improved 
+
+ -- Ryan Kavanagh <rak@debian.org>  Wed, 30 Dec 2026 18:20:52 -0500
+
 rak-meta (0.28) unstable; urgency=medium
 
   * rak-system: efibootmgr

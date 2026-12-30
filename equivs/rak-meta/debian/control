@@ -211,7 +211,7 @@ Depends:
  klog,
  qsstv,
  trustedqsl,
- wsjtx,
+ wsjtx-improved | wsjtx,
  ${misc:Depends},
 Description: rak - hamradio
 Architecture: all
