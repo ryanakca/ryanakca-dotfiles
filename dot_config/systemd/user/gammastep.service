@@ -1,0 +1,15 @@
+[Unit]
+Description=Screen colour temperature by time of day
+Documentation=man:gammastep(1)
+PartOf=wayland-session.target
+Requires=wayland-session.target
+After=wayland-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/gammastep
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=wayland-session.target

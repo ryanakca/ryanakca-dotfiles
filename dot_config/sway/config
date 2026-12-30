@@ -188,8 +188,6 @@ mode "resize" bindsym --to-code {
 }
 bindsym --to-code $mod+r mode "resize"
 
-exec_always pkill kanshi; exec kanshi
-
 font pango:Iosevka Regular 8
 
 include /etc/sway/config.d/50-systemd-user.conf

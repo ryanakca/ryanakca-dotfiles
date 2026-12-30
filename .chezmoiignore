@@ -44,7 +44,6 @@ afs
 .config/chezmoi
 .config/dconf
 .config/evince
-.config/gtk-3.0
 .config/htop
 .config/ncmpcpp/*
 !.config/ncmpcpp/config
