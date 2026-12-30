@@ -364,6 +364,7 @@ Architecture: all
 
 Package: rak-system
 Depends:
+ efibootmgr,
  linux-headers-amd64 [amd64],
  linux-image-amd64 [amd64],
  ${misc:Depends},

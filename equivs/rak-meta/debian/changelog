@@ -1,3 +1,9 @@
+rak-meta (0.28) unstable; urgency=medium
+
+  * rak-system: efibootmgr
+
+ -- Ryan Kavanagh <rak@debian.org>  Wed, 30 Dec 2026 16:59:51 -0500
+
 rak-meta (0.27) unstable; urgency=medium
 
   * rak-sway: rxvt-unicode
