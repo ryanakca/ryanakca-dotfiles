@@ -122,13 +122,6 @@ define cmu {
     set record=+"[Gmail]/Sent Mail"
 }
 
-define socs {
-    set from="Ryan Kavanagh <rkavanagh@cs.mcgill.ca>"
-    set folder=imaps://mail.cs.mcgill.ca/
-    set mbox=+INBOX.Read
-    set record=+INBOX.Sent
-}
-
 define sdf {
     set from="Ryan Kavanagh <rak@SDF.ORG>"
     set folder=imaps://mx.sdf.org/
@@ -154,10 +147,6 @@ account r {
 
 account c {
     call cmu
-}
-
-account s {
-    call socs
 }
 
 account sdf {

@@ -7,9 +7,6 @@ machine imap.gmail.com login ryanakca@gmail.com password {{ .password.gmail }}
 {{ if .password.rakac -}}
 machine imap.rak.ac login rak password {{ .password.rakac }}
 {{- end }}
-{{ if .password.socs -}}
-machine mail.cs.mcgill.ca login ryank password {{ .password.socs }}
-{{- end }}
 {{ if .password.queensu -}}
 machine pod51018.outlook.com login 9rak@queensu.ca password {{ .password.queensu }}
 {{- end }}
