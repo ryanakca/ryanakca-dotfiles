@@ -1,5 +1,9 @@
-;; -*- emacs-lisp -*-
+;; -*- mode: emacs-lisp; lexical-binding: t -*-
 ;; (setq debug-on-error t)
+
+;; Emacs 31 warns about each file without a lexical-binding cookie. Those left
+;; are not ours: Debian's in /etc/emacs/site-start.d, and dictem
+(setq warning-suppress-log-types '((files missing-lexbind-cookie)))
 
 (let ((default-directory  "~/.emacs.d/lisp/"))
   (normal-top-level-add-subdirs-to-load-path))
@@ -357,8 +361,8 @@ Extended Format date in the date field and return it as a string obeing
   (add-to-list 'dabbrev-ignored-buffer-modes 'pdf-view-mode)
   (add-to-list 'dabbrev-ignored-buffer-modes 'tags-table-mode))
 
-(use-package diary
-  :straight diary-lib
+;; part of Emacs
+(use-package diary-lib
   :custom
   (diary-display-function 'diary-fancy-display)
   :hook ((diary-list-entries . diary-include-other-diary-files)
