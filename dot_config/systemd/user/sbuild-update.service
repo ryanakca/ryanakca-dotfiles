@@ -1,10 +1,10 @@
 [Unit]
 Description=Update sbuild unshare chroot tarballs
 ConditionACPower=true
-Wants=network-online.target
 
 [Service]
 Type=oneshot
+ExecStartPre=%h/.local/bin/wait-online deb.debian.org
 ExecStart=%h/.local/lib/sbuild/update-chroots.sh
 LimitNOFILE=131072
 IOSchedulingClass=idle
