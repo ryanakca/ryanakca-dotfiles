@@ -1276,10 +1276,6 @@ If not, issue a warning."
   (calendar-longitude -73.6)
   (calendar-location-name "Montreal, QC"))
 
-(use-package spaceline
-  :straight t
-  :requires spaceline-config)
-
 (use-package tex
   :straight auctex
   :custom
