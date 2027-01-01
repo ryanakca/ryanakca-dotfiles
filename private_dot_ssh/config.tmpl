@@ -1,8 +1,3 @@
-HashKnownHosts no
-VisualHostKey yes
-CheckHostIP yes
-NoHostAuthenticationForLocalhost yes
-
 ## Debian hosts
 Host master
     Hostname %h.debian.org
@@ -74,7 +69,6 @@ Host sdf
     Hostname tty.sdf.org
 Match final host *.sdf.org
     UserKnownHostsFile ~/.ssh/known_hosts.d/sdf.org
-    CertificateFile ~/.ssh/keys/%L/%L-cert.pub
 
 ## Misc hosts
 Host republic republic.circumlunar.space
@@ -101,8 +95,12 @@ Host github.com *.github.com
     CheckHostIp no
     StrictHostKeyChecking yes
 
-## Global defaults
+## Global defaults. They come last: ssh uses the first value it finds
 Host *
+    HashKnownHosts no
+    VisualHostKey yes
+    CheckHostIP yes
+    NoHostAuthenticationForLocalhost yes
     ForwardX11 no
     # Installed by the servers' Ansible project (laptops.yml). Not set in
     # /etc/ssh/ssh_config.d: ssh refuses root's files there in sandboxed user units

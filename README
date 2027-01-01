@@ -41,8 +41,10 @@ For a new OpenBSD host:
 For a generic new host HOST:
 
     mkdir -p ~/.ssh/keys/${HOST}
-    ssh-keygen -t ed25519 -f ~/.ssh/keys/${HOST}/id_ed25519
+    ssh-keygen -t mldsa44-ed25519 -a 100 -f ~/.ssh/keys/${HOST}/id_mldsa44_ed25519
     # sign it with ssh-ca.py, in the servers' Ansible project
+    # for GitHub and others that don't know this type:
+    ssh-keygen -t ed25519 -a 100 -f ~/.ssh/keys/${HOST}/id_ed25519
 
 
 
