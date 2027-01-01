@@ -4,6 +4,17 @@
 ;; Emacs 31 warns about each file without a lexical-binding cookie. Those left
 ;; are not ours: Debian's in /etc/emacs/site-start.d, and dictem
 (setq warning-suppress-log-types '((files missing-lexbind-cookie)))
+;; The daemon has already shown Debian's, before reading this file
+(when-let* ((buffer (get-buffer "*Warnings*")))
+  (with-current-buffer buffer
+    (let ((inhibit-read-only t))
+      (goto-char (point-min))
+      (while (re-search-forward
+	      "^.*Missing .lexical-binding. cookie in \"/etc/emacs/.*\n.*\n.*\n.*\n" nil t)
+	(replace-match "")))
+    (when (= (buffer-size) 0) (kill-buffer))))
+;; Not about our code either: compiling packages in the background
+(setq native-comp-async-report-warnings-errors nil)
 
 (let ((default-directory  "~/.emacs.d/lisp/"))
   (normal-top-level-add-subdirs-to-load-path))
