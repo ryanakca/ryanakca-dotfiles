@@ -670,7 +670,8 @@ Otherwise split the current paragraph into one sentence per line."
   (markdown-mode . turn-off-auto-fill)
   (markdown-mode . visual-line-mode)
   (markdown-mode . visual-fill-column-mode)
-  :mode (("\\.markdown\\'" . markdown-mode)
+  :mode (("\\.md\\'" . markdown-mode)
+         ("\\.markdown\\'" . markdown-mode)
          ("\\.mdown\\'" . markdown-mode)))
 
 (use-package menu-bar
@@ -1360,4 +1361,5 @@ If not, issue a warning."
   (ws-butler-global-mode))
 
 (use-package yaml-mode
-  :straight t)
+  :straight t
+  :hook (yaml-mode . turn-off-auto-fill))
