@@ -402,7 +402,7 @@ Extended Format date in the date field and return it as a string obeing
   :straight t
   :bind
   (("C-."   . embark-act)         ;; Begin the embark process
-   ("C-;"   . embark-dwim)        ;; good alternative: M-.
+   ("M-."   . embark-dwim)        ;; C-; is avy-goto-char
    ("C-h B" . embark-bindings)) ;; alternative for `describe-bindings'
   )
 
@@ -478,14 +478,17 @@ Extended Format date in the date field and return it as a string obeing
   :bind
   (("<f12>" . flyspell-auto-correct-previous-word))
   :config
-  (unbind-key "C-;" flyspell-mode-map))
+  ;; flyspell takes these from avy, embark and completion
+  (unbind-key "C-;" flyspell-mode-map)
+  (unbind-key "C-." flyspell-mode-map)
+  (unbind-key "C-M-i" flyspell-mode-map))
 
 (use-package flyspell-correct
   :straight t
   :after flyspell
   :bind
   (:map flyspell-mode-map
-	("C-;" . flyspell-correct-wrapper)))
+	("C-c $" . flyspell-correct-wrapper)))
 
 (use-package gnus
   :straight t
@@ -1265,8 +1268,10 @@ If not, issue a warning."
 
 (use-package smerge-mode
   :commands smerge-mode
-  :init ;; weirdly won't work if under custom
-  (setq smerge-command-prefix (kbd "C-c v")))
+  :config
+  ;; magit loads smerge-mode, which reads smerge-command-prefix only then, so
+  ;; setting it here is too late
+  (keymap-set smerge-mode-map "C-c v" smerge-basic-map))
 
 (use-package sml-mode
   :straight t
