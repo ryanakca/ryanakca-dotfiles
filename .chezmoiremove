@@ -21,6 +21,7 @@ bin/mutt
 .config/systemd/user/timers.target.wants/mbsync.timer
 .config/alacritty/alacritty.yml
 .config/catgirl/bitlbee
+.config/catgirl/weechat-sdf.pem
 .config/neomutt/news.rc
 .config/pipewire/media-session.d
 .config/redshift.conf
