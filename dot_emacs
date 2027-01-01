@@ -126,8 +126,6 @@
   (bibtex-autokey-year-title-separator ":_")
   (bibtex-autokey-titleword-length 5)
   (bibtex-autokey-titlewords 3)
-  ;; Make all title words lowercase
-  (bibtex-autokey-preserve-case 1)
   :bind (:map bibtex-mode-map
 	      ("C-c C-c" . org-ref-clean-bibtex-entry)
 	      ("C-c s" . bibtex-sort-buffer))
@@ -1109,17 +1107,8 @@ If not, issue a warning."
 	  (unless (member journal (-flatten org-ref-bibtex-journal-abbreviations))
 	    (message "Journal \"%s\" not found in org-ref-bibtex-journal-abbreviations." journal))))))
   :custom
-  (org-ref-default-bibliography '("~/Documents/papers/library.bib"))
-  (org-ref-bibliography-notes "~/Documents/papers/notes.org")
-  (org-ref-pdf-directory "~/Documents/papers/pdfs/")
   ;; don't fudge with the output of bibtex-generate-autokey
   (org-ref-clean-bibtex-key-function 'identity)
-  ;; let helm-bibtex find the notes file for an entry
-  (org-ref-notes-function
-   (lambda (thekey)
-     (let ((bibtex-completion-bibliography (org-ref-find-bibliography)))
-       (bibtex-completion-edit-notes
-	(list (car (org-ref-get-bibtex-key-and-file thekey)))))))
   (org-ref-clean-bibtex-entry-hook
    '(my/org-ref-biblatex-journaltitle
      bibtex-clean-entry
@@ -1198,7 +1187,6 @@ If not, issue a warning."
 (use-package python
   :straight t
   :mode ("\\.py\\'" . python-mode)
-  :custom (python-python-command "/usr/bin/python3")
   :interpreter ("python3" . python-mode)
   :custom
   (python-indent-guess-indent-offset nil)
@@ -1330,11 +1318,6 @@ If not, issue a warning."
   :straight t
   :config
   (add-hook 'tuareg-mode-hook 'merlin-mode t))
-
-(use-package vc-git
-  :requires vc
-  :config
-  (add-to-list 'vc-handled-backends 'git))
 
 (use-package vertico
   :straight t
