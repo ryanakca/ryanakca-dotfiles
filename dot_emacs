@@ -538,7 +538,9 @@ Extended Format date in the date field and return it as a string obeing
 (use-package haskell-mode
   :straight t
   :hook ((haskell-mode . turn-on-haskell-doc-mode)
-	 (haskell-mode . turn-on-haskell-indentation)))
+	 (haskell-mode . turn-on-haskell-indentation)
+	 ;; C-c C-l and the other GHCi keys
+	 (haskell-mode . interactive-haskell-mode)))
 
 (use-package info-look
   :straight t)
