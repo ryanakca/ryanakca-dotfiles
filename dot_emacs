@@ -715,7 +715,7 @@ Otherwise split the current paragraph into one sentence per line."
   (mpc-host "asteria.home.arpa"))
 
 (use-package mu4e
-  :straight t
+  ;; Debian's, so that it always matches mu
   :bind
   (("<f6>" . mu4e))
   :config
