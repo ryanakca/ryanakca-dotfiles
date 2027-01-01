@@ -288,13 +288,14 @@ precmd() {
     esac
 }
 
-# This sets the window title to the last run command.
+# This sets the window title to the last run command. Not with print -P: with
+# prompt_subst, it would run the command's $(...) and `...` one more time.
 preexec() {
 #    [[ -t 1 ]] || return
     case $TERM in
-        *xterm*|rxvt*) print -Pn "\e]2;$1\a"
+        *xterm*|rxvt*) print -rn -- $'\e]2;'${(V)1}$'\a'
         ;;
-        screen*) print -Pn "\ek$1\e\\"
+        screen*) print -rn -- $'\ek'${(V)1}$'\e\\'
         ;;
     esac
 }
